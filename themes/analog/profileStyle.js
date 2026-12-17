@@ -2,7 +2,7 @@ export const ProfileStyle = () => (
   <style jsx global>{`
     #theme-analog .an-profile-custom {
       padding-block: 52px 90px;
-      font: 400 16px/1.75 var(--an-sans);
+      font: 400 18px/1.65 var(--an-display);
     }
     #theme-analog .an-profile-header {
       border-bottom: 1px solid var(--an-ink);
@@ -17,9 +17,8 @@ export const ProfileStyle = () => (
       margin: 0 0 20px 25px;
     }
     #theme-analog .an-profile-header h1 {
-      font: 700 clamp(45px, 6.4vw, 88px)/1 var(--an-display);
+      font: 500 clamp(42px, 5vw, 70px)/1.1 var(--an-display);
       letter-spacing: -0.015em;
-      text-transform: uppercase;
       clear: both;
     }
     #theme-analog .an-profile-intro {
@@ -29,29 +28,10 @@ export const ProfileStyle = () => (
       align-items: start;
       margin-bottom: 55px;
     }
-    #theme-analog .an-profile-portrait {
-      position: relative;
-      padding: 10px;
-      border: 1px solid var(--an-line);
-      background: var(--an-card);
-      transform: rotate(-1.5deg);
-    }
-    #theme-analog .an-profile-portrait::after {
-      content: '';
-      position: absolute;
-      width: 80px;
-      height: 22px;
-      top: -10px;
-      left: calc(50% - 40px);
-      background: #8b9aa766;
-      transform: rotate(-5deg);
-      pointer-events: none;
-    }
     #theme-analog .an-profile-portrait img {
       display: block;
       width: 100%;
       height: auto;
-      filter: saturate(0.75);
     }
     #theme-analog .an-profile-bio h2 {
       font-size: 31px;
@@ -118,8 +98,7 @@ export const ProfileStyle = () => (
       flex: 0 0 26px;
     }
     #theme-analog .an-profile-section-header h2 {
-      font: 700 clamp(35px, 4vw, 52px)/1.05 var(--an-display);
-      text-transform: uppercase;
+      font: 500 clamp(35px, 4vw, 52px)/1.1 var(--an-display);
       letter-spacing: 0.005em;
     }
     #theme-analog .an-profile-entries-text,
@@ -462,10 +441,6 @@ export const ProfileStyle = () => (
         transition: none;
       }
     }
-    #theme-analog .an-profile-section-projects > .an-profile-section-header h2 {
-      font-size: clamp(55px, 8vw, 108px);
-      letter-spacing: -0.02em;
-    }
     #theme-analog .an-profile-entries-projects {
       display: grid;
       gap: 90px;
@@ -488,12 +463,9 @@ export const ProfileStyle = () => (
       margin-bottom: 18px;
     }
     #theme-analog .an-project-heading h3 {
-      font: 700 clamp(35px, 4.5vw, 62px)/1.04 var(--an-display);
+      font: 500 clamp(32px, 3.6vw, 50px)/1.15 var(--an-display);
       letter-spacing: -0.01em;
-      text-transform: uppercase;
       overflow-wrap: anywhere;
-      mask: url('/images/analog/ink-loss.svg') 5px 0 / 170px 110px repeat;
-      mask-mode: luminance;
     }
     #theme-analog .an-project-art {
       grid-column: 1 / 13;
@@ -504,38 +476,7 @@ export const ProfileStyle = () => (
     #theme-analog .an-profile-custom .notion-asset-wrapper-image,
     #theme-analog .an-paper-art,
     #theme-analog .an-project-art {
-      position: relative;
       border: 1px solid var(--an-line);
-      background: var(--an-card);
-      box-shadow: 4px 5px 0 var(--an-line);
-    }
-    #theme-analog .an-profile-custom .notion-asset-wrapper-image::before,
-    #theme-analog .an-paper-art::before,
-    #theme-analog .an-project-art::before,
-    #theme-analog .an-project-art::after {
-      content: '';
-      position: absolute;
-      width: 46px;
-      height: 13px;
-      background: #7c919f66;
-      pointer-events: none;
-      z-index: 1;
-      transform: rotate(-28deg);
-    }
-    #theme-analog .an-profile-custom .notion-asset-wrapper-image::before,
-    #theme-analog .an-paper-art::before,
-    #theme-analog .an-project-art::before {
-      top: 1px;
-      left: -8px;
-    }
-    #theme-analog .an-project-art::after {
-      bottom: 1px;
-      right: -8px;
-    }
-    #theme-analog .an-paper-art .an-profile-figure-link,
-    #theme-analog .an-project-art .an-profile-figure-link {
-      padding: clamp(8px, 1.2vw, 16px);
-      border: 1px solid rgba(37, 45, 53, 0.18);
       background: #fff;
     }
     #theme-analog .an-profile-custom .notion-asset-wrapper-image {
@@ -566,8 +507,8 @@ export const ProfileStyle = () => (
     #theme-analog .an-project-margin-note {
       grid-column: 1 / 5;
       grid-row: 3;
-      font-size: 27px;
-      transform: rotate(-4deg);
+      color: var(--an-accent);
+      font: italic 400 24px/1.2 var(--an-display);
       margin: 18px 0 0 10px;
     }
     #theme-analog .an-project-layout-1 .an-project-heading {
@@ -581,7 +522,6 @@ export const ProfileStyle = () => (
       grid-column: 1 / 7;
       grid-row: 1 / 3;
       margin-top: 38px;
-      transform: rotate(-0.7deg);
     }
     #theme-analog .an-project-layout-1 .an-project-art img {
       height: 340px;
@@ -607,21 +547,9 @@ export const ProfileStyle = () => (
       height: 355px;
     }
     #theme-analog .an-project-layout-2 .an-project-body {
-      position: relative;
-      isolation: isolate;
-      grid-column: 1 / 6;
+      grid-column: 1 / 5;
       grid-row: 2;
-      padding: 25px;
-    }
-    #theme-analog .an-project-layout-2 .an-project-body::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: var(--an-card) url('/images/analog/scan-surface.webp') 22%
-        80% / 620px;
-      background-blend-mode: soft-light;
-      clip-path: polygon(0 0, 99% 2%, 100% 97%, 1% 100%);
+      padding-top: 25px;
     }
     #theme-analog .an-project-layout-2 .an-project-margin-note {
       grid-column: 1 / 5;
@@ -646,9 +574,6 @@ export const ProfileStyle = () => (
       }
       #theme-analog .an-project-body {
         font-size: 15px;
-      }
-      #theme-analog .an-project-layout-2 .an-project-body {
-        padding: 18px;
       }
     }
     @media (max-width: 650px) {
@@ -678,9 +603,6 @@ export const ProfileStyle = () => (
       #theme-analog .an-project-card .an-project-body {
         padding: 0;
         font-size: 15px;
-      }
-      #theme-analog .an-project-layout-2 .an-project-body::before {
-        display: none;
       }
       #theme-analog .an-project-card .an-project-margin-note {
         align-self: flex-end;

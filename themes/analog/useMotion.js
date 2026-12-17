@@ -6,7 +6,6 @@ export default function useAnalogMotion(rootRef, routeKey) {
     const root = rootRef.current
     if (!root) return
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const desktop = window.matchMedia('(min-width: 651px)')
     let frame = 0
     let stopped = false
     const targets =
@@ -49,14 +48,6 @@ export default function useAnalogMotion(rootRef, routeKey) {
         '--an-progress',
         String(height ? Math.min(1, y / height) : 0)
       )
-      root.style.setProperty(
-        '--an-hero-shift',
-        `${media.matches || !desktop.matches ? 0 : Math.min(45, y * 0.075)}px`
-      )
-      root.style.setProperty(
-        '--an-trace-shift',
-        `${media.matches ? 0 : Math.sin(y / 1400) * 54}px`
-      )
       root.classList.toggle('an-header-scrolled', y > 48)
     }
     function schedule() {
@@ -91,12 +82,7 @@ export default function useAnalogMotion(rootRef, routeKey) {
       root
         .querySelectorAll('.an-reveal')
         .forEach(element => element.classList.remove('an-reveal', 'an-in-view'))
-      for (const property of [
-        '--an-progress',
-        '--an-hero-shift',
-        '--an-trace-shift'
-      ])
-        root.style.removeProperty(property)
+      root.style.removeProperty('--an-progress')
       root.classList.remove('an-header-scrolled')
     }
   }, [rootRef, routeKey])

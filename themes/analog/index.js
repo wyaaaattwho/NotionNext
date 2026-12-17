@@ -4,6 +4,13 @@ import SmartLink from '@/components/SmartLink'
 import { AdSlot } from '@/components/GoogleAdsense'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
+import {
+  IconMenu2,
+  IconMoon,
+  IconSearch,
+  IconSun,
+  IconX
+} from '@tabler/icons-react'
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
@@ -11,9 +18,8 @@ import { useEffect, useRef, useState } from 'react'
 import CONFIG from './config'
 import { Style } from './style'
 import useAnalogMotion from './useMotion'
-import { FONT_PRELOAD, StyleFonts } from './fonts'
-import Collage from './Collage'
-import { CollageStyle } from './collageStyle'
+import { NEWSREADER_LATIN_PRELOAD, StyleFonts } from '../impression/fonts'
+import { Bookplate, Emblem } from './Prints'
 
 const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
 const ShareBar = dynamic(() => import('@/components/ShareBar'), { ssr: false })
@@ -31,32 +37,6 @@ function Arrow({ diagonal = false }) {
     <span aria-hidden='true' className='an-arrow'>
       {diagonal ? '↗' : '→'}
     </span>
-  )
-}
-
-function Emblem({ className = '' }) {
-  return (
-    <svg
-      className={className}
-      viewBox='0 0 44 44'
-      fill='none'
-      aria-hidden='true'
-    >
-      <path
-        d='M9 8 34 34M34 9 10 34M6 12l6-6m21 31 5-6'
-        stroke='currentColor'
-        strokeWidth='2.5'
-        strokeLinecap='square'
-      />
-      <circle
-        cx='22'
-        cy='22'
-        r='18'
-        stroke='currentColor'
-        strokeWidth='.8'
-        strokeDasharray='38 5 14 3'
-      />
-    </svg>
   )
 }
 
@@ -88,9 +68,11 @@ const LayoutBase = props => {
   const router = useRouter()
   const { isDarkMode, toggleDarkMode } = useGlobal()
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef(null)
   const searchModal = useRef(null)
   const root = useRef(null)
   const author = siteConfig('AUTHOR', 'wyaaaattwho')
+  const home = router.pathname === '/'
   const menu =
     siteConfig('CUSTOM_MENU') && customMenu?.length
       ? customMenu
@@ -110,14 +92,7 @@ const LayoutBase = props => {
       <Head>
         <link
           rel='preload'
-          href={FONT_PRELOAD}
-          as='font'
-          type='font/woff2'
-          crossOrigin='anonymous'
-        />
-        <link
-          rel='preload'
-          href='/fonts/analog/permanent-marker-latin.woff2'
+          href={NEWSREADER_LATIN_PRELOAD}
           as='font'
           type='font/woff2'
           crossOrigin='anonymous'
@@ -125,78 +100,95 @@ const LayoutBase = props => {
       </Head>
       <StyleFonts />
       <Style />
-      <CollageStyle />
-      <div className='an-motion-trace' aria-hidden='true' />
-      <Collage />
       <div className='an-reading-progress' aria-hidden='true' />
       <a className='an-skip' href='#an-main'>
         跳至正文
       </a>
-      <header className='an-header an-shell'>
-        <SmartLink className='an-brand' href='/' aria-label={`${author} 首页`}>
-          <Emblem className='an-brand-flower' />
-          <span>
-            {author}
-            <small>AI RESEARCH & ENGINEERING</small>
-          </span>
-        </SmartLink>
-        <button
-          className='an-menu-toggle'
-          aria-expanded={menuOpen}
-          aria-controls='an-navigation'
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? '关闭' : '菜单'}{' '}
-          <span aria-hidden='true'>{menuOpen ? '×' : '☰'}</span>
-        </button>
-        <nav
-          id='an-navigation'
-          aria-label='主导航'
-          className={menuOpen ? 'an-nav an-nav-open' : 'an-nav'}
-        >
+      <header
+        className={`an-header${home ? ' an-masthead' : ''}`}
+        onBlur={e => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setMenuOpen(false)
+        }}
+        onKeyDown={e => {
+          if (menuOpen && e.key === 'Escape') {
+            setMenuOpen(false)
+            menuButton.current.focus()
+          }
+        }}
+      >
+        <div className='an-bar an-shell'>
+          <div className='an-tools'>
+            <button
+              ref={menuButton}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? '关闭菜单' : '菜单'}
+              aria-controls='an-navigation'
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <IconX /> : <IconMenu2 />}
+            </button>
+            <nav id='an-navigation' aria-label='主导航' hidden={!menuOpen}>
+              <SmartLink href='/' aria-current={home ? 'page' : undefined}>
+                首页
+              </SmartLink>
+              {menu
+                .filter(item => item.show !== false)
+                .map((item, i) => (
+                  <MenuEntry key={item.id || i} item={item} />
+                ))}
+              <SmartLink href='/archive'>文章归档</SmartLink>
+              <SmartLink href='/tag'>标签</SmartLink>
+            </nav>
+            <SmartLink
+              aria-label='搜索'
+              href='/search'
+              onClick={e => {
+                setMenuOpen(false)
+                if (siteConfig('ALGOLIA_APP_ID') && searchModal.current) {
+                  e.preventDefault()
+                  searchModal.current.openSearch()
+                }
+              }}
+            >
+              <IconSearch size={21} />
+            </SmartLink>
+            <SmartLink className='an-shortcut' href='/archive'>
+              文章归档
+            </SmartLink>
+            <SmartLink className='an-shortcut' href='/tag'>
+              标签
+            </SmartLink>
+          </div>
           <SmartLink
+            className='an-brand'
             href='/'
-            aria-current={router.pathname === '/' ? 'page' : undefined}
+            aria-label={`${author} 首页`}
           >
-            首页
+            <Emblem className='an-mark' />
+            {!home && <span>{author}</span>}
           </SmartLink>
-          {menu
-            .filter(item => item.show !== false)
-            .map((item, i) => (
-              <MenuEntry key={item.id || i} item={item} />
-            ))}
-          {!menu.length && <SmartLink href='/archive'>归档</SmartLink>}
-          <SmartLink
-            href='/search'
-            onClick={e => {
-              if (siteConfig('ALGOLIA_APP_ID') && searchModal.current) {
-                e.preventDefault()
-                searchModal.current.openSearch()
-              }
-            }}
-          >
-            搜索 <span aria-hidden='true'>⌕</span>
-          </SmartLink>
-          <button
-            className='an-mode'
-            onClick={toggleDarkMode}
-            aria-label={isDarkMode ? '切换至日间模式' : '切换至夜间模式'}
-          >
-            {isDarkMode ? '☀' : '☾'}
-          </button>
-        </nav>
+          <div className='an-tools'>
+            <button
+              onClick={toggleDarkMode}
+              aria-label={isDarkMode ? '切换至日间模式' : '切换至夜间模式'}
+            >
+              {isDarkMode ? <IconSun size={21} /> : <IconMoon size={21} />}
+            </button>
+            <SmartLink className='an-about' href='/about'>
+              About Me
+            </SmartLink>
+          </div>
+        </div>
       </header>
       <main id='an-main' tabIndex={-1}>
         {slotTop}
         {children}
       </main>
       <footer className='an-footer an-shell'>
-        <div className='an-footer-signature'>
-          <span>RESEARCH / CODE / NOTES.</span>
-          <span className='an-handwritten' aria-hidden='true'>
-            end of page.
-          </span>
-        </div>
+        <SmartLink className='an-footer-signature' href='/'>
+          <Emblem className='an-mark' />
+          {author}
+        </SmartLink>
         <div className='an-footer-bottom'>
           <span>
             © {siteConfig('SINCE')} — {new Date().getFullYear()} {author}
@@ -241,88 +233,22 @@ const LayoutBase = props => {
   )
 }
 
-function Hero({ siteInfo }) {
-  const title =
+function Nameplate({ siteInfo }) {
+  const motto =
     siteConfig('ANALOG_TITLE', CONFIG.ANALOG_TITLE) ||
     siteInfo?.description ||
-    'He want the kindom of god on earth'
-  const image = siteConfig('ANALOG_HERO_IMAGE', CONFIG.ANALOG_HERO_IMAGE)
-  const customImage = image !== CONFIG.ANALOG_HERO_IMAGE
-  const biography = siteConfig('BIO', '')
-  const description =
-    biography && biography !== siteConfig('AUTHOR', 'wyaaaattwho')
-      ? biography
-      : 'AI research & engineering.'
-  const words = title.split(/\s+/)
-  const chunk = Math.max(1, Math.ceil(words.length / 3))
-  const fragments = []
-  for (let index = 0; index < words.length; index += chunk)
-    fragments.push(words.slice(index, index + chunk).join(' '))
+    siteConfig('BIO', '')
   return (
-    <section className='an-hero' aria-label='博客简介'>
-      <div className='an-hero-index an-label an-shell'>
-        <span>PERSONAL ARCHIVE / AI RESEARCH</span>
-        <span>01 — CITY STUDY</span>
-      </div>
-      <div className='an-hero-stage'>
-        <figure className='an-hero-photo'>
-          <div className='an-hero-photo-frame'>
-            <picture>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                id='header-cover'
-                className='an-hero-image'
-                src={image}
-                alt='原创城市摄影：静止的匿名人影与运动拖影中的行人和街道'
-                width='1536'
-                height='1024'
-                fetchpriority='high'
-                decoding='async'
-              />
-            </picture>
-          </div>
-          <figcaption className='an-label'>
-            <span>CITY STUDY / 01</span>
-            <span>STILL / IN MOTION</span>
-          </figcaption>
-        </figure>
-        <div className='an-hero-copy an-shell'>
-          <p className='an-eyebrow'>RESEARCH. CODE. NOTES.</p>
-          <h1>
-            {fragments.map((fragment, index) => (
-              <span className='an-headline-fragment' key={index}>
-                <span>{fragment} </span>
-              </span>
-            ))}
-          </h1>
-        </div>
-        {!customImage && (
-          <div className='an-contact-print' aria-hidden='true'>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image} alt='' width='1536' height='1024' loading='lazy' />
-            <span className='an-label'>CONTACT / 01—02</span>
-          </div>
-        )}
-        <span className='an-handwritten an-hero-note' aria-hidden='true'>
-          research notes ↘
-        </span>
-        <div className='an-hero-controls'>
-          <p className='an-hero-bio'>{description}</p>
-          <div className='an-hero-actions'>
-            <SmartLink href='/about' className='an-button'>
-              About me <Arrow diagonal />
-            </SmartLink>
-            <a href='#an-journal' className='an-text-link'>
-              阅读文章 <span aria-hidden='true'>↓</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className='an-hero-bottom an-label an-shell'>
-        <span>AI RESEARCH & ENGINEERING</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-      </div>
-    </section>
+    <div className='an-nameplate'>
+      <h1>{siteInfo?.title || siteConfig('AUTHOR')}</h1>
+      {motto && (
+        <a className='an-motto' href='#an-journal'>
+          <Bookplate />
+          <span>{motto}</span>
+          <Bookplate />
+        </a>
+      )}
+    </div>
   )
 }
 
@@ -345,61 +271,82 @@ function PostMeta({ post }) {
   )
 }
 
-function PostCard({ post, featured = false, index = 0 }) {
-  const cover = post.pageCoverThumbnail || post.pageCover
+function PostTags({ post }) {
+  if (!post.tags?.length) return null
+  return (
+    <div className='an-tags'>
+      {post.tags.slice(0, 3).map(tag => (
+        <SmartLink key={tag} href={`/tag/${encodeURIComponent(tag)}`}>
+          {tag}
+        </SmartLink>
+      ))}
+    </div>
+  )
+}
+
+function PostCard({ post, variant = 'list' }) {
+  const lead = variant === 'lead'
+  const art = CONFIG.ANALOG_ILLUSTRATIONS[post.slug]
+  const fallback = '/images/analog/city-study-small.webp'
+  const cover =
+    (lead && siteConfig('ANALOG_HERO_IMAGE', CONFIG.ANALOG_HERO_IMAGE)) ||
+    (art && `/images/analog/${art}`) ||
+    post.pageCoverThumbnail ||
+    post.pageCover ||
+    fallback
   return (
     <article
-      className={featured ? 'an-post an-featured' : 'an-post'}
-      data-reveal
+      className={`an-post an-${variant}`}
+      data-reveal={variant === 'list' || undefined}
     >
-      <div className='an-post-number an-label' aria-hidden='true'>
-        {String(index + 1).padStart(2, '0')}
-      </div>
-      {cover && (
-        <SmartLink
-          href={post.href}
-          className='an-post-cover'
-          aria-label={`阅读：${post.title}`}
-        >
-          <span className='an-post-image'>
-            <LazyImage
-              src={cover}
-              alt={post.title}
-              width={featured ? 640 : 320}
-              className='an-cover-image'
-            />
-          </span>
-          <span className='an-post-image-label an-label' aria-hidden='true'>
-            {featured
-              ? 'LATEST ENTRY'
-              : 'NOTE / ' + String(index + 1).padStart(2, '0')}
-          </span>
-        </SmartLink>
-      )}
+      <SmartLink
+        href={post.href}
+        className='an-post-cover'
+        aria-label={`阅读：${post.title}`}
+      >
+        <LazyImage
+          key={cover}
+          src={cover}
+          fallbackSrc={fallback}
+          alt={post.title}
+          width={lead ? 1280 : 640}
+          priority={lead}
+          className='an-cover-image'
+        />
+      </SmartLink>
       <div className='an-post-copy'>
-        <PostMeta post={post} />
         <h3>
           <SmartLink href={post.href}>{post.title}</SmartLink>
         </h3>
-        {post.summary && <p className='an-summary'>{post.summary}</p>}
-        <div className='an-post-bottom'>
-          <div className='an-tags'>
-            {post.tags?.slice(0, 3).map(tag => (
-              <SmartLink key={tag} href={`/tag/${encodeURIComponent(tag)}`}>
-                {tag}
-              </SmartLink>
-            ))}
-          </div>
-          <SmartLink
-            className='an-read'
-            href={post.href}
-            aria-label={`阅读：${post.title}`}
-          >
-            阅读全文 <Arrow diagonal />
-          </SmartLink>
-        </div>
+        {(lead || variant === 'list') && post.summary && (
+          <p className='an-summary'>{post.summary}</p>
+        )}
+        <PostMeta post={post} />
+        {variant === 'list' && <PostTags post={post} />}
       </div>
     </article>
+  )
+}
+
+function FrontPage({ posts }) {
+  return (
+    <section className='an-front' aria-label='精选文章'>
+      <PostCard post={posts[0]} variant='lead' />
+      {posts.length > 1 && (
+        <div className='an-secondary'>
+          {posts.slice(1, 3).map(post => (
+            <PostCard key={post.id} post={post} variant='feature' />
+          ))}
+        </div>
+      )}
+      {posts.length > 3 && (
+        <div className='an-rail'>
+          {posts.slice(3).map(post => (
+            <PostCard key={post.id} post={post} variant='brief' />
+          ))}
+        </div>
+      )}
+    </section>
   )
 }
 
@@ -453,19 +400,26 @@ function Journal({ featured = false, ...props }) {
     siteConfig('POST_LIST_STYLE', 'page', NOTION_CONFIG) === 'scroll'
   const pageSize = Number(siteConfig('POSTS_PER_PAGE', 12, NOTION_CONFIG)) || 12
   const visible = scroll ? posts.slice(0, visiblePages * pageSize) : posts
+  const front = featured ? visible.slice(0, 7) : []
+  const remaining = visible.slice(front.length)
   const headline = keyword
     ? `关于「${keyword}」`
     : category || tag || 'Research notes'
   return (
     <section id='an-journal' className='an-journal an-shell'>
+      {front.length > 0 && <FrontPage posts={front} />}
+      {featured && props.notice?.blockMap && (
+        <aside className='an-notice'>
+          <details>
+            <summary>
+              最新动态 <span aria-hidden='true'>＋</span>
+            </summary>
+            <NotionPage post={props.notice} />
+          </details>
+        </aside>
+      )}
       <div className='an-section-heading'>
-        <div>
-          <p className='an-eyebrow'>THE NOTEBOOK / 研究与实践</p>
-          <h2>
-            {headline}
-            <span className='an-heading-dot'>.</span>
-          </h2>
-        </div>
+        <h2>{headline}</h2>
         <SmartLink href='/archive' className='an-text-link'>
           所有文章 <Arrow diagonal />
         </SmartLink>
@@ -491,10 +445,9 @@ function Journal({ featured = false, ...props }) {
         </nav>
       )}
       <div id='posts-wrapper'>
-        {featured && visible[0] && <PostCard post={visible[0]} featured />}
         <div className='an-post-grid'>
-          {(featured ? visible.slice(1) : visible).map((post, i) => (
-            <PostCard key={post.id} post={post} index={featured ? i + 1 : i} />
+          {remaining.map(post => (
+            <PostCard key={post.id} post={post} />
           ))}
         </div>
         {!visible.length && (
@@ -525,17 +478,7 @@ function Journal({ featured = false, ...props }) {
 
 const LayoutIndex = props => (
   <>
-    <Hero siteInfo={props.siteInfo} />
-    {props.notice?.blockMap && (
-      <aside className='an-notice an-shell'>
-        <details>
-          <summary>
-            最新动态 <span aria-hidden='true'>＋</span>
-          </summary>
-          <NotionPage post={props.notice} />
-        </details>
-      </aside>
-    )}
+    <Nameplate siteInfo={props.siteInfo} />
     <Journal {...props} featured />
   </>
 )
@@ -681,6 +624,7 @@ const LayoutSlug = props => {
         {post.type === 'Post' && <PostMeta post={post} />}
         <h1>{post.title}</h1>
         {post.type === 'Post' && post.summary && <p>{post.summary}</p>}
+        {post.type === 'Post' && <PostTags post={post} />}
       </header>
       <div id='article-wrapper'>
         <NotionPage post={post} />

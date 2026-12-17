@@ -214,10 +214,7 @@ function Project({ entry, onZoom, index }) {
           <RichBlock key={block.id} descriptor={block} />
         ))}
       </div>
-      <span
-        className='an-project-margin-note an-handwritten'
-        aria-hidden='true'
-      >
+      <span className='an-project-margin-note' aria-hidden='true'>
         project / {String(index + 1).padStart(2, '0')}
       </span>
     </article>

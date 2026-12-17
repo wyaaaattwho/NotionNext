@@ -105,17 +105,23 @@ describe('Analog motion', () => {
     ).toBeCloseTo(1 / 3)
     expect(observers[0].observe).toHaveBeenCalledTimes(1)
   })
-  test('live reduced-motion changes reset movement while preserving reading progress', () => {
+  test('reduced motion skips new reveals while preserving reading progress', () => {
     const { getByTestId } = render(<Fixture />)
     const root = getByTestId('root')
-    expect(root.style.getPropertyValue('--an-hero-shift')).not.toBe('0px')
-    act(() => media.get('(prefers-reduced-motion: reduce)').change(true))
+    const preference = media.get('(prefers-reduced-motion: reduce)')
+    act(() => preference.change(true))
+    const post = document.createElement('article')
+    post.setAttribute('data-reveal', '')
+    root.appendChild(post)
+    act(() => observers[1].callback())
     act(flush)
-    expect(root.style.getPropertyValue('--an-hero-shift')).toBe('0px')
-    expect(root.style.getPropertyValue('--an-trace-shift')).toBe('0px')
+    expect(post).not.toHaveClass('an-reveal')
+    expect(root).toHaveClass('an-header-scrolled')
     expect(
       Number(root.style.getPropertyValue('--an-progress'))
     ).toBeGreaterThan(0)
+    act(() => preference.change(false))
+    expect(post).toHaveClass('an-reveal')
   })
   test('unmount cancels pending work and disconnects observers and listeners', () => {
     const { unmount } = render(<Fixture />)

@@ -1,10 +1,17 @@
-# City study / 01
+# Analog editorial art
 
-The homepage now uses the original motion-blurred photograph at full resolution. Earlier lo-fi variants and the scanned-paper texture are documented in [LOFI-ASSETS.md](./LOFI-ASSETS.md).
+To reuse a cover, assign its filename to a post slug in `ANALOG_ILLUSTRATIONS` in [config.js](../../../themes/analog/config.js). These covers follow the article, not its position on the homepage. Other posts use their Notion cover or `city-study-small.webp` if unavailable. `NEXT_PUBLIC_ANALOG_HERO_IMAGE` overrides the homepage lead only. `NEXT_PUBLIC_ANALOG_TITLE` overrides the motto under the blog name.
+
+- Original AI-generated editorial illustrations, encoded with Sharp: [reward](./reward.webp) (1536 × 1024); [daisy](./daisy.webp), [moth](./moth.webp), [clock](./clock.webp) and [camera](./camera.webp) (762 × 508 each).
+- Original vector spot illustrations: [disk](./disk.svg) and [minimum](./minimum.svg). The W monogram and book ornament are reusable components in [Prints.js](../../../themes/analog/Prints.js).
+
+## City study / 01
+
+The earlier full-bleed photograph and [collage](./collage/README.md) remain available as assets. Earlier lo-fi variants and the scanned-paper texture are documented in [LOFI-ASSETS.md](./LOFI-ASSETS.md).
 
 Original theme illustration generated with the built-in imagegen tool on 2026-11-13. The anonymous figure is not a portrait of the site author.
 
-Current asset: `city-study-original.webp` (1536 × 1024, 1,638,998 bytes). Encoded directly from the original generated PNG with Sharp `webp({ lossless: true, effort: 6 })`, without resizing or filtering. Raw decoded RGB pixels were compared and are identical. Both the immersive hero and contact print reuse this file, including on mobile.
+Original asset: `city-study-original.webp` (1536 × 1024, 1,638,998 bytes). Encoded directly from the original generated PNG with Sharp `webp({ lossless: true, effort: 6 })`, without resizing or filtering. Raw decoded RGB pixels were compared and are identical.
 
 Earlier exports: `city-study.webp` (1536 × 1024) and `city-study-small.webp` (800 × 533), both lossy WebP exports of the same original image.
 
