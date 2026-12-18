@@ -1,64 +1,22 @@
 export const ProfileStyle = () => (
   <style jsx global>{`
     #theme-analog .an-profile-custom {
-      padding-block: 52px 90px;
-      font: 400 18px/1.65 var(--an-display);
+      --profile-gap: clamp(26px, 3.5vw, 48px);
+      max-width: 1140px;
+      padding-block: var(--profile-gap) 68px;
+      font: 400 18px/1.55 var(--an-display);
     }
-    #theme-analog .an-profile-header {
-      border-bottom: 1px solid var(--an-ink);
-      padding-bottom: 32px;
-      margin-bottom: 48px;
-    }
-    #theme-analog .an-profile-header .an-eyebrow {
-      margin-bottom: 18px;
-    }
-    #theme-analog .an-profile-header .an-back {
-      float: right;
-      margin: 0 0 20px 25px;
-    }
-    #theme-analog .an-profile-header h1 {
-      font: 500 clamp(42px, 5vw, 70px)/1.1 var(--an-display);
-      letter-spacing: -0.015em;
-      clear: both;
-    }
-    #theme-analog .an-profile-intro {
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 72px;
-      align-items: start;
-      margin-bottom: 55px;
-    }
-    #theme-analog .an-profile-portrait img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    #theme-analog .an-profile-bio h2 {
-      font-size: 31px;
-      line-height: 1.25;
-      margin-bottom: 22px;
-      letter-spacing: -0.025em;
-    }
-    #theme-analog .an-profile-bio > .an-profile-text {
-      margin-bottom: 18px;
-    }
-    #theme-analog
-      .an-profile-bio
-      > .an-profile-text:has(+ .an-profile-text-children) {
-      margin-bottom: 0;
-    }
-    #theme-analog .an-profile-bio > .an-profile-text-children {
-      margin: 0 0 18px 1.5em;
+    #theme-analog .an-profile-text {
+      overflow-wrap: anywhere;
     }
     #theme-analog .an-profile-text-children {
       margin-left: 1.2em;
     }
-    #theme-analog .an-profile-text {
-      margin: 0;
-      overflow-wrap: anywhere;
-    }
     #theme-analog .an-profile-custom :is(b, strong) {
       font-weight: 600;
+    }
+    #theme-analog .an-profile-custom :is(h2, h3) :is(b, strong) {
+      font-weight: inherit;
     }
     #theme-analog .an-profile-custom .notion-gray {
       color: var(--an-muted);
@@ -66,548 +24,372 @@ export const ProfileStyle = () => (
     #theme-analog .an-profile-custom .notion-blue {
       color: inherit;
     }
-    #theme-analog .an-profile-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px 28px;
-      padding-block: 18px;
-      border-block: 1px solid var(--an-line);
-      color: var(--an-muted);
-      font: 11px/1.7 var(--an-mono);
-      margin-bottom: 64px;
-    }
-    #theme-analog .an-profile-nav a {
-      transition: color 0.2s;
-    }
-    #theme-analog .an-profile-nav a:hover {
-      color: var(--an-accent);
-    }
-    #theme-analog .an-profile-section {
-      margin-bottom: 80px;
-      scroll-margin-top: 112px;
-    }
-    #theme-analog .an-profile-section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 24px;
-      margin-bottom: 32px;
-    }
-    #theme-analog .an-profile-section-number {
-      color: var(--an-accent);
-      font: 12px var(--an-mono);
-      flex: 0 0 26px;
-    }
-    #theme-analog .an-profile-section-header h2 {
-      font: 500 clamp(35px, 4vw, 52px)/1.1 var(--an-display);
-      letter-spacing: 0.005em;
-    }
-    #theme-analog .an-profile-entries-text,
-    #theme-analog .an-profile-entries-content {
-      padding-left: 50px;
-      font-size: 18px;
-      line-height: 1.85;
-    }
-    #theme-analog .an-profile-fallback + .an-profile-fallback {
-      margin-top: 16px;
-    }
-    #theme-analog .an-profile-entries-experience {
-      border-top: 1px solid var(--an-line);
-    }
-    #theme-analog .an-career-card {
-      display: grid;
-      grid-template-columns: 100px minmax(0, 1fr) 160px;
-      align-items: start;
-      gap: 36px;
-      padding: 34px 0;
-      border-bottom: 1px solid var(--an-line);
-      background: transparent;
-    }
-    #theme-analog .an-career-logos {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      min-height: 112px;
-      padding: 6px;
-    }
-    #theme-analog .an-career-logos .an-profile-figure {
-      width: 100%;
-      height: 36px;
-    }
-    #theme-analog .an-career-logos .an-profile-figure:first-child {
-      height: 70px;
-    }
-    #theme-analog .an-career-logos img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    #theme-analog .an-career-title {
-      font-size: 24px;
-      line-height: 1.35;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
-    }
-    #theme-analog .an-career-title b,
-    #theme-analog .an-paper-title b {
-      font-weight: inherit;
-    }
-    #theme-analog .an-career-details {
-      display: grid;
-      gap: 5px;
-      color: var(--an-muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-    #theme-analog .an-career-period {
-      padding-top: 4px;
-      text-align: right;
-      font: 11px/1.7 var(--an-mono);
-      color: var(--an-muted);
-    }
-    #theme-analog .an-profile-entries-publications {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 64px 54px;
-      align-items: start;
-    }
-    #theme-analog .an-paper-card {
-      min-width: 0;
-      align-self: start;
-    }
-    #theme-analog .an-paper-art {
-      padding: 18px;
-    }
-    #theme-analog .an-paper-art {
-      min-height: 200px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    #theme-analog .an-paper-art:empty {
-      display: none;
-    }
-    #theme-analog .an-paper-art .an-profile-figure + .an-profile-figure {
-      margin-top: 16px;
-    }
-    #theme-analog .an-paper-art img {
-      display: block;
-      width: 100%;
-      height: 230px;
-      object-fit: contain;
-    }
     #theme-analog .an-profile-figure-link {
       display: block;
       cursor: zoom-in;
     }
     #theme-analog .an-profile-figure img {
-      max-width: 100%;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #theme-analog .an-profile-figure + .an-profile-figure {
+      margin-top: 14px;
     }
     #theme-analog .an-profile-figure figcaption {
       color: var(--an-muted);
-      font: 12px/1.6 var(--an-sans);
-      text-align: left;
-      margin-top: 10px;
+      font: 13px/1.5 var(--an-sans);
+      margin-top: 8px;
     }
-    #theme-analog .an-paper-body {
-      padding-top: 22px;
+    #theme-analog .an-profile-custom .notion-asset-wrapper-image > div {
+      background: transparent;
     }
-    #theme-analog .an-paper-label {
+
+    #theme-analog .an-profile-header {
+      display: grid;
+      grid-auto-flow: dense;
+      grid-template-columns: minmax(0, 1fr) 26%;
+      column-gap: 7%;
+      row-gap: 22px;
+      align-items: center;
+      padding-bottom: var(--profile-gap);
+    }
+    #theme-analog .an-profile-title {
+      align-self: end;
+    }
+    #theme-analog .an-profile-title:only-child {
+      grid-column: 1 / -1;
+    }
+    #theme-analog .an-profile-title h1 {
+      font: italic 500 clamp(42px, 5.1vw, 72px)/1.06 var(--an-display);
+      letter-spacing: -0.02em;
+    }
+    #theme-analog .an-profile-portrait {
+      grid-column: 2;
+    }
+    #theme-analog .an-profile-title + .an-profile-portrait {
+      grid-row: 1 / 3;
+    }
+    #theme-analog .an-profile-bio {
+      grid-column: 1;
+      align-self: start;
+    }
+    #theme-analog .an-profile-bio h2 {
+      font: 600 13px/1.5 var(--an-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--an-accent);
-      margin-bottom: 14px;
     }
-    #theme-analog .an-paper-title {
-      font-size: 25px;
-      line-height: 1.27;
-      letter-spacing: -0.025em;
-      margin-bottom: 16px;
-      font-weight: 600;
+    #theme-analog .an-profile-bio > p:first-of-type {
+      font-size: clamp(21px, 1.85vw, 26px);
+      line-height: 1.35;
+      margin-block: 10px 18px;
+      text-wrap: pretty;
     }
-    #theme-analog .an-paper-authors {
-      font-size: 14px;
-      line-height: 1.8;
+    #theme-analog .an-profile-bio > p + p {
+      margin-top: 5px;
+    }
+    #theme-analog .an-profile-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 2.5vw;
+      padding-block: 16px;
+      border-block: 1px solid var(--an-ink);
+      font: 500 15px/1.5 var(--an-sans);
+    }
+    #theme-analog .an-profile-section {
+      margin-top: var(--profile-gap);
+      scroll-margin-top: 90px;
+    }
+    #theme-analog .an-profile-section + .an-profile-section {
+      border-top: 1px solid var(--an-line);
+      padding-top: var(--profile-gap);
+    }
+    #theme-analog .an-profile-section-header {
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
+    #theme-analog .an-profile-section-number {
+      color: var(--an-accent);
+      font: 600 13px/1.5 var(--an-mono);
+    }
+    #theme-analog .an-profile-section-header h2 {
+      font: 500 clamp(31px, 3vw, 40px)/1.12 var(--an-display);
+      letter-spacing: -0.015em;
+    }
+    #theme-analog .an-profile-entries {
+      min-width: 0;
+    }
+    #theme-analog .an-profile-entries-text,
+    #theme-analog .an-profile-entries-content {
+      font-size: 20px;
+      line-height: 1.55;
+    }
+    #theme-analog .an-profile-fallback + .an-profile-fallback,
+    #theme-analog .an-project-body > .an-profile-text + .an-profile-text {
+      margin-top: 14px;
+    }
+    #theme-analog .an-career-card {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 7px 26px;
+    }
+    #theme-analog .an-career-card + .an-career-card {
+      margin-top: 26px;
+      border-top: 1px solid var(--an-line);
+      padding-top: 26px;
+    }
+    #theme-analog .an-career-logos {
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+    #theme-analog .an-career-logos .an-profile-figure + .an-profile-figure {
+      margin-top: 8px;
+    }
+    #theme-analog .an-career-logos img {
+      max-height: 30px;
+      object-fit: contain;
+    }
+    #theme-analog .an-career-logos .an-profile-figure:first-child img {
+      max-height: 60px;
+    }
+    #theme-analog .an-career-period {
+      grid-column: 2;
+      grid-row: 1;
+      color: var(--an-muted);
+      font: 12px/1.5 var(--an-mono);
+    }
+    #theme-analog .an-career-title {
+      font-size: clamp(22px, 2vw, 26px);
+      line-height: 1.22;
+      text-wrap: pretty;
+      margin-bottom: 9px;
+    }
+    #theme-analog .an-career-details {
+      color: var(--an-muted);
+      font-size: 17px;
+    }
+
+    #theme-analog
+      .an-profile-custom
+      :is(.an-profile-section-publications, .an-profile-section-projects) {
+      border-top: 3px solid var(--an-ink);
+      padding-top: 24px;
+    }
+    #theme-analog
+      :is(.an-profile-section-publications, .an-profile-section-projects)
+      .an-profile-section-header {
+      margin-bottom: 26px;
+    }
+    #theme-analog
+      :is(.an-profile-section-publications, .an-profile-section-projects)
+      .an-profile-section-header
+      h2 {
+      font-size: clamp(36px, 4vw, 52px);
+    }
+    #theme-analog .an-profile-entries-publications {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--profile-gap);
+      align-items: start;
+    }
+    #theme-analog .an-paper-card {
+      min-width: 0;
+    }
+    #theme-analog .an-paper-art:not(:empty) {
+      margin-bottom: 22px;
+    }
+    #theme-analog :is(.an-paper-body, .an-project-heading) .an-label {
+      color: var(--an-accent);
       margin-bottom: 10px;
     }
-    #theme-analog .an-paper-authors > .an-profile-text + .an-profile-text,
-    #theme-analog .an-paper-metadata > .an-profile-text + .an-profile-text {
-      margin-top: 6px;
+    #theme-analog .an-paper-title,
+    #theme-analog .an-project-heading h3 {
+      font: 500 clamp(25px, 2.15vw, 31px)/1.2 var(--an-display);
+      letter-spacing: -0.015em;
+      text-wrap: pretty;
+    }
+    #theme-analog .an-paper-authors {
+      margin-top: 12px;
+      font-size: 17px;
+      line-height: 1.5;
     }
     #theme-analog .an-paper-metadata {
+      margin-top: 8px;
       color: var(--an-muted);
-      font-size: 13px;
-      line-height: 1.8;
+      font: 14px/1.55 var(--an-sans);
     }
     #theme-analog .an-paper-abstract {
-      margin-top: 20px;
+      margin-top: 16px;
       border-top: 1px solid var(--an-line);
-      border-bottom: 1px solid var(--an-line);
     }
     #theme-analog .an-paper-abstract > summary {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      cursor: pointer;
-      padding-block: 12px;
-      font: 11px/1.6 var(--an-mono);
-    }
-    #theme-analog .an-paper-abstract > summary:hover {
-      color: var(--an-accent);
+      padding-block: 10px;
+      font: 500 15px/1.5 var(--an-sans);
     }
     #theme-analog .an-paper-abstract > summary span {
-      font-size: 18px;
+      color: var(--an-accent);
+      font-size: 19px;
       transition: transform 0.25s;
     }
     #theme-analog .an-paper-abstract[open] > summary span {
       transform: rotate(45deg);
     }
     #theme-analog .an-paper-abstract-text {
-      padding-block: 5px 20px;
-      font-size: 14px;
-      line-height: 1.85;
-      color: var(--an-muted);
+      font-size: 17px;
+      line-height: 1.6;
+      text-align: justify;
     }
     #theme-analog
       .an-paper-abstract-text
       > .an-profile-text
       + .an-profile-text {
-      margin-top: 14px;
+      margin-top: 12px;
+    }
+    #theme-analog .an-project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 14px var(--profile-gap);
+    }
+    #theme-analog .an-project-card + .an-project-card {
+      margin-top: var(--profile-gap);
+      padding-top: var(--profile-gap);
+      border-top: 1px solid var(--an-line);
+    }
+    #theme-analog .an-project-heading {
+      align-self: end;
+    }
+    #theme-analog .an-project-art {
+      grid-area: 1 / 2 / 3;
+      align-self: center;
+    }
+    #theme-analog .an-project-body {
+      color: var(--an-muted);
     }
     #theme-analog .an-profile-comments {
       margin-bottom: 60px;
     }
-    @media (min-width: 651px) {
-      #theme-analog .an-profile-entries-publications.an-paper-masonry {
-        grid-auto-flow: row dense;
-        grid-auto-rows: 4px;
-        row-gap: 0;
-      }
-      #theme-analog .an-profile-entries-publications.an-paper-masonry > * {
-        grid-column: var(--an-paper-column, auto);
-        grid-row-end: span var(--an-paper-span, 1);
-      }
-      #theme-analog .an-paper-card:nth-child(even) {
-        padding-top: 36px;
-      }
-    }
-    @media (max-width: 1000px) {
-      #theme-analog .an-profile-intro {
-        grid-template-columns: 230px minmax(0, 1fr);
-        gap: 40px;
-      }
-      #theme-analog .an-profile-bio {
-        font-size: 15px;
-      }
-      #theme-analog .an-career-card {
-        grid-template-columns: 84px minmax(0, 1fr);
-        gap: 12px 26px;
-      }
-      #theme-analog .an-career-logos {
-        grid-column: 1;
-        grid-row: 1 / span 2;
-      }
-      #theme-analog .an-career-content {
-        grid-column: 2;
-        grid-row: 2;
-      }
-      #theme-analog .an-career-period {
-        grid-column: 2;
-        grid-row: 1;
-        text-align: left;
-        padding: 0;
-      }
-      #theme-analog .an-career-title {
-        font-size: 22px;
-      }
-      #theme-analog .an-profile-entries-publications {
-        column-gap: 32px;
-      }
-      #theme-analog .an-paper-art img {
-        height: 190px;
-      }
-      #theme-analog .an-paper-title {
-        font-size: 23px;
+    @media (min-width: 901px) {
+      #theme-analog
+        .an-profile-section:has(> .an-profile-section-header):is(
+          .an-profile-section-text,
+          .an-profile-section-content,
+          .an-profile-section-experience
+        ) {
+        display: grid;
+        grid-template-columns: 28% minmax(0, 1fr);
+        gap: var(--profile-gap);
+        align-items: start;
       }
     }
-    @media (max-width: 650px) {
-      #theme-analog .an-profile-custom {
-        padding-block: 34px 55px;
-        font-size: 15px;
+    @media (min-width: 701px) {
+      #theme-analog .an-paper-card:first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--profile-gap);
+        align-items: start;
+        padding-bottom: var(--profile-gap);
+        border-bottom: 1px solid var(--an-line);
+      }
+      #theme-analog
+        .an-paper-card:first-child:nth-last-child(odd)
+        .an-paper-art {
+        margin-bottom: 0;
+      }
+      #theme-analog
+        .an-paper-card:first-child:nth-last-child(odd)
+        .an-paper-title {
+        font-size: clamp(26px, 2.7vw, 39px);
+      }
+    }
+    @media (max-width: 900px) {
+      #theme-analog .an-profile-section-header {
+        margin-bottom: 22px;
       }
       #theme-analog .an-profile-header {
-        padding-bottom: 28px;
-        margin-bottom: 36px;
-      }
-      #theme-analog .an-profile-header .an-back {
-        float: none;
-        display: inline-block;
-        margin: 0 0 22px;
-      }
-      #theme-analog .an-profile-header h1 {
-        font-size: clamp(39px, 10vw, 60px);
-      }
-      #theme-analog .an-profile-header .an-eyebrow {
-        font-size: 9px;
-      }
-      #theme-analog .an-profile-intro {
-        display: flex;
-        flex-direction: column;
-        gap: 32px;
-        margin-bottom: 36px;
-      }
-      #theme-analog .an-profile-portrait {
-        width: 215px;
-        margin-inline: 4px;
-      }
-      #theme-analog .an-profile-bio h2 {
-        font-size: 28px;
+        grid-template-columns: minmax(0, 1fr) 30%;
+        column-gap: 5%;
       }
       #theme-analog .an-profile-nav {
-        gap: 12px 20px;
-        margin-bottom: 44px;
-        font-size: 10px;
+        font-size: 14px;
+        column-gap: 12px;
       }
-      #theme-analog .an-profile-section {
-        margin-bottom: 52px;
-        scroll-margin-top: 98px;
+      #theme-analog .an-project-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #theme-analog .an-project-heading {
+        grid-column: 1 / -1;
+      }
+      #theme-analog .an-project-art {
+        grid-area: 2 / 2;
+        align-self: start;
+      }
+    }
+    @media (max-width: 700px) {
+      #theme-analog .an-profile-custom {
+        padding-bottom: 44px;
+        font-size: 17px;
+      }
+      #theme-analog .an-profile-header {
+        grid-template-columns: minmax(0, 1fr) 28%;
+        row-gap: 18px;
+      }
+      #theme-analog .an-profile-title h1 {
+        font-size: clamp(33px, 8.8vw, 46px);
+      }
+      #theme-analog .an-profile-title .an-back {
+        margin-bottom: 12px;
+      }
+      #theme-analog .an-profile-title + .an-profile-portrait {
+        grid-row: 1;
+      }
+      #theme-analog .an-profile-bio {
+        grid-column: 1 / -1;
+      }
+      #theme-analog .an-profile-bio > p:first-of-type {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      #theme-analog .an-profile-nav {
+        justify-content: start;
+        gap: 10px 18px;
       }
       #theme-analog .an-profile-section-header {
-        gap: 12px;
-        margin-bottom: 24px;
-      }
-      #theme-analog .an-profile-section-number {
-        flex-basis: 20px;
-        font-size: 10px;
-      }
-      #theme-analog .an-profile-section-header h2 {
-        font-size: 36px;
+        gap: 10px;
+        margin-bottom: 16px;
       }
       #theme-analog .an-profile-entries-text,
       #theme-analog .an-profile-entries-content {
-        padding-left: 0;
-        font-size: 16px;
+        font-size: 18px;
       }
       #theme-analog .an-career-card {
-        padding-block: 24px;
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 10px 18px;
+        grid-template-columns: 46px minmax(0, 1fr);
+        column-gap: 16px;
       }
       #theme-analog .an-career-logos {
-        min-height: 90px;
-        padding: 0;
-      }
-      #theme-analog .an-career-logos .an-profile-figure:first-child {
-        height: 56px;
-      }
-      #theme-analog .an-career-logos .an-profile-figure {
-        height: 28px;
+        align-self: start;
       }
       #theme-analog .an-career-title {
-        font-size: 20px;
+        font-size: 21px;
       }
       #theme-analog .an-career-details {
-        font-size: 13px;
+        font-size: 16px;
       }
-      #theme-analog .an-career-period {
-        font-size: 10px;
-      }
-      #theme-analog .an-profile-entries-publications {
-        display: grid;
+      #theme-analog .an-profile-entries-publications,
+      #theme-analog .an-project-card {
         grid-template-columns: minmax(0, 1fr);
-        gap: 40px;
       }
-      #theme-analog .an-paper-art {
-        min-height: 160px;
-        padding: 15px;
+      #theme-analog .an-project-art {
+        grid-area: auto;
       }
-      #theme-analog .an-paper-art img {
-        height: 200px;
-      }
-      #theme-analog .an-paper-title {
-        font-size: 23px;
-      }
-      #theme-analog .an-paper-body {
-        padding-top: 18px;
-      }
-      #theme-analog .an-paper-authors,
-      #theme-analog .an-paper-abstract-text {
-        font-size: 13px;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #theme-analog .an-paper-abstract > summary span {
-        transition: none;
-      }
-    }
-    #theme-analog .an-profile-entries-projects {
-      display: grid;
-      gap: 90px;
-    }
-    #theme-analog .an-project-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 25px 24px;
-      align-items: start;
-      border-top: 2px solid var(--an-ink);
-      padding-top: 29px;
-    }
-    #theme-analog .an-project-heading {
-      grid-column: 1 / 12;
-      min-width: 0;
-    }
-    #theme-analog .an-project-heading > .an-label {
-      color: var(--an-link);
-      margin-bottom: 18px;
-    }
-    #theme-analog .an-project-heading h3 {
-      font: 500 clamp(32px, 3.6vw, 50px)/1.15 var(--an-display);
-      letter-spacing: -0.01em;
-      overflow-wrap: anywhere;
-    }
-    #theme-analog .an-project-art {
-      grid-column: 1 / 13;
-      grid-row: 2;
-      min-width: 0;
-      padding: 20px;
-    }
-    #theme-analog .an-profile-custom .notion-asset-wrapper-image,
-    #theme-analog .an-paper-art,
-    #theme-analog .an-project-art {
-      border: 1px solid var(--an-line);
-      background: #fff;
-    }
-    #theme-analog .an-profile-custom .notion-asset-wrapper-image {
-      padding: clamp(10px, 1.5vw, 18px);
-    }
-    #theme-analog .an-profile-custom .notion-asset-wrapper-image > div {
-      background: #fff;
-    }
-    #theme-analog .an-project-art img {
-      display: block;
-      width: 100%;
-      height: 410px;
-      object-fit: contain;
-    }
-    #theme-analog .an-project-art .an-profile-figure + .an-profile-figure {
-      margin-top: 18px;
-    }
-    #theme-analog .an-project-body {
-      grid-column: 5 / 13;
-      grid-row: 3;
-      min-width: 0;
-      font-size: 16px;
-      line-height: 1.85;
-    }
-    #theme-analog .an-project-body > .an-profile-text + .an-profile-text {
-      margin-top: 15px;
-    }
-    #theme-analog .an-project-margin-note {
-      grid-column: 1 / 5;
-      grid-row: 3;
-      color: var(--an-accent);
-      font: italic 400 24px/1.2 var(--an-display);
-      margin: 18px 0 0 10px;
-    }
-    #theme-analog .an-project-layout-1 .an-project-heading {
-      grid-column: 7 / 13;
-      grid-row: 1;
-    }
-    #theme-analog .an-project-layout-1 .an-project-heading h3 {
-      font-size: 45px;
-    }
-    #theme-analog .an-project-layout-1 .an-project-art {
-      grid-column: 1 / 7;
-      grid-row: 1 / 3;
-      margin-top: 38px;
-    }
-    #theme-analog .an-project-layout-1 .an-project-art img {
-      height: 340px;
-    }
-    #theme-analog .an-project-layout-1 .an-project-body {
-      grid-column: 7 / 13;
-      grid-row: 2;
-    }
-    #theme-analog .an-project-layout-1 .an-project-margin-note {
-      grid-column: 1 / 7;
-      grid-row: 3;
-      justify-self: end;
-    }
-    #theme-analog .an-project-layout-2 .an-project-heading {
-      grid-column: 2 / 13;
-    }
-    #theme-analog .an-project-layout-2 .an-project-art {
-      grid-column: 5 / 13;
-      grid-row: 2 / 4;
-      margin-top: 26px;
-    }
-    #theme-analog .an-project-layout-2 .an-project-art img {
-      height: 355px;
-    }
-    #theme-analog .an-project-layout-2 .an-project-body {
-      grid-column: 1 / 5;
-      grid-row: 2;
-      padding-top: 25px;
-    }
-    #theme-analog .an-project-layout-2 .an-project-margin-note {
-      grid-column: 1 / 5;
-      grid-row: 3;
-    }
-    @media (max-width: 1000px) and (min-width: 651px) {
-      #theme-analog .an-project-card {
-        gap: 24px 18px;
-      }
-      #theme-analog .an-project-heading h3 {
-        font-size: 46px;
-      }
-      #theme-analog .an-project-layout-1 .an-project-heading h3 {
-        font-size: 34px;
-      }
-      #theme-analog .an-project-art img {
-        height: 330px;
-      }
-      #theme-analog .an-project-layout-1 .an-project-art img,
-      #theme-analog .an-project-layout-2 .an-project-art img {
-        height: 270px;
-      }
-      #theme-analog .an-project-body {
-        font-size: 15px;
-      }
-    }
-    @media (max-width: 650px) {
-      #theme-analog .an-profile-entries-projects {
-        gap: 52px;
-      }
-      #theme-analog .an-project-card {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 24px;
-        padding-top: 24px;
-      }
-      #theme-analog .an-project-heading h3,
-      #theme-analog .an-project-layout-1 .an-project-heading h3 {
-        font-size: clamp(32px, 9.8vw, 43px);
-        line-height: 1.08;
-      }
-      #theme-analog .an-project-card .an-project-art {
-        margin: 0;
-        padding: 13px;
-        transform: none;
-      }
-      #theme-analog .an-project-card .an-project-art img {
-        height: 245px;
-      }
-      #theme-analog .an-project-card .an-project-body {
-        padding: 0;
-        font-size: 15px;
-      }
-      #theme-analog .an-project-card .an-project-margin-note {
-        align-self: flex-end;
-        margin: 0;
-        font-size: 22px;
+      #theme-analog .an-paper-art:not(:empty) {
+        margin-bottom: 16px;
       }
     }
   `}</style>

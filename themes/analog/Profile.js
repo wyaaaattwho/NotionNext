@@ -14,7 +14,6 @@ import {
 import { parseProfile } from '../impression/profileData'
 import { ProfileStyle } from './profileStyle'
 import { splitPaperBibliography } from '../impression/profilePresentation'
-import usePublicationMasonry from './usePublicationMasonry'
 
 const Equation = dynamic(
   () => import('@/components/Equation').then(m => m.Equation),
@@ -189,10 +188,7 @@ function Publication({ entry, onZoom, index }) {
 
 function Project({ entry, onZoom, index }) {
   return (
-    <article
-      className={`an-project-card an-project-layout-${index % 3}`}
-      data-reveal
-    >
+    <article className='an-project-card' data-reveal>
       <header className='an-project-heading'>
         <p className='an-label'>
           PROJECT / {String(index + 1).padStart(2, '0')}
@@ -214,9 +210,6 @@ function Project({ entry, onZoom, index }) {
           <RichBlock key={block.id} descriptor={block} />
         ))}
       </div>
-      <span className='an-project-margin-note' aria-hidden='true'>
-        project / {String(index + 1).padStart(2, '0')}
-      </span>
     </article>
   )
 }
@@ -243,7 +236,7 @@ function Fallback({ entry }) {
 
 function Intro({ entry, title }) {
   return (
-    <div className='an-profile-intro'>
+    <>
       <div className='an-profile-portrait'>
         {entry.images.map((image, index) => (
           <ProfileImage
@@ -269,7 +262,7 @@ function Intro({ entry, title }) {
           />
         ))}
       </div>
-    </div>
+    </>
   )
 }
 
@@ -279,8 +272,6 @@ export default function Profile({ post }) {
   const root = useRef(null)
   const zoom = useRef(null)
   const sections = data.sections.filter(section => section.kind !== 'intro')
-
-  usePublicationMasonry(root, data)
 
   useEffect(() => {
     let stopped = false
@@ -329,21 +320,19 @@ export default function Profile({ post }) {
       >
         <ProfileStyle />
         <header className='an-profile-header'>
-          <p className='an-eyebrow'>PERSONAL FILE / RESEARCH & ENGINEERING</p>
-          <SmartLink href='/' className='an-back'>
-            ← 返回首页
-          </SmartLink>
-          <h1>{post.title}</h1>
+          <div className='an-profile-title'>
+            <SmartLink href='/' className='an-back'>
+              ← 返回首页
+            </SmartLink>
+            <h1>{post.title}</h1>
+          </div>
+          {data.sections
+            .filter(section => section.kind === 'intro')
+            .flatMap(section => section.entries)
+            .map(entry => (
+              <Intro key={entry.id} entry={entry} title={post.title} />
+            ))}
         </header>
-        {data.sections
-          .filter(section => section.kind === 'intro')
-          .map(section => (
-            <div key={section.id}>
-              {section.entries.map(entry => (
-                <Intro key={entry.id} entry={entry} title={post.title} />
-              ))}
-            </div>
-          ))}
         {sections.some(section => section.heading) && (
           <nav className='an-profile-nav' aria-label='个人页章节'>
             {sections
