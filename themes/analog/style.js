@@ -551,6 +551,7 @@ export const Style = () => (
       .an-article-wide:not(.an-page)
       .notion-page
       > :is(
+        .notion-table-of-contents,
         .notion-text,
         .notion-list,
         .notion-h,
@@ -561,7 +562,12 @@ export const Style = () => (
         .notion-hr
       ) {
       width: min(800px, 100%);
-      margin-inline: auto;
+      align-self: center;
+    }
+    #theme-analog
+      .an-article:not(.an-page)
+      :is(.notion-text, .notion-list li, .notion-quote, .notion-callout-text) {
+      text-align: justify;
     }
     #theme-analog .an-article-header {
       text-align: center;
@@ -643,11 +649,25 @@ export const Style = () => (
     #theme-analog .notion-link {
       color: var(--an-link);
       opacity: 1;
-      border-bottom: 0;
+      border-bottom: 0 !important;
+      transition: color 0.2s;
     }
     #theme-analog .notion-link:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      color: var(--an-ink);
+    }
+    #theme-analog a .notion-inline-underscore,
+    #theme-analog .notion-inline-underscore:has(a) {
+      text-decoration: none;
+    }
+    #theme-analog
+      a
+      :is(
+        .notion-page-text,
+        .notion-page-title-text,
+        .notion-table-of-contents-item-body,
+        .notion-external-title
+      ) {
+      border-bottom: 0;
     }
     #theme-analog .notion-page-link {
       border: 0;
