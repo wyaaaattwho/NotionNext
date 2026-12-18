@@ -192,22 +192,26 @@ export const Style = () => (
       color: var(--an-accent);
     }
     #theme-analog .an-masthead .an-brand {
+      --collapse: var(--an-masthead-collapse, 0);
       width: 132px;
       justify-content: center;
       height: 100%;
+    }
+    #theme-analog .an-masthead .an-brand::before {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      width: inherit;
+      height: 1px;
+      background: var(--an-paper);
+      transform: scaleX(calc(1 - var(--collapse)));
     }
     #theme-analog .an-masthead .an-mark {
       position: absolute;
       top: 11px;
       width: 100px;
-      background: var(--an-paper);
-      box-shadow:
-        14px 0 var(--an-paper),
-        -14px 0 var(--an-paper);
-      transition: transform 0.22s ease;
-    }
-    #theme-analog.an-header-scrolled .an-masthead .an-mark {
-      transform: translateY(-18px) scale(0.6);
+      transform: translateY(calc(-18px * var(--collapse)))
+        scale(calc(1 - 0.4 * var(--collapse)));
     }
     #theme-analog .an-nameplate {
       text-align: center;
@@ -862,10 +866,8 @@ export const Style = () => (
       #theme-analog .an-masthead .an-mark {
         width: 68px;
         top: 10px;
-        box-shadow: 0 0 0 8px var(--an-paper);
-      }
-      #theme-analog.an-header-scrolled .an-masthead .an-mark {
-        transform: translateY(-12px) scale(0.68);
+        transform: translateY(calc(-12px * var(--collapse)))
+          scale(calc(1 - 0.32 * var(--collapse)));
       }
       #theme-analog .an-nameplate h1 {
         padding-block: 26px 12px;

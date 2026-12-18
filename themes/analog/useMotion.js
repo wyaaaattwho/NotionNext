@@ -39,7 +39,7 @@ export default function useAnalogMotion(rootRef, routeKey) {
     function paint() {
       frame = 0
       if (stopped) return
-      const y = window.scrollY
+      const y = Math.max(0, window.scrollY)
       const height = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight
@@ -48,7 +48,11 @@ export default function useAnalogMotion(rootRef, routeKey) {
         '--an-progress',
         String(height ? Math.min(1, y / height) : 0)
       )
-      root.classList.toggle('an-header-scrolled', y > 48)
+      // Retract the overhanging mark before the title reaches the sticky bar.
+      root.style.setProperty(
+        '--an-masthead-collapse',
+        String(media.matches ? Number(y > 0) : Math.min(1, y / 32))
+      )
     }
     function schedule() {
       if (!frame && !stopped) frame = requestAnimationFrame(paint)
@@ -83,7 +87,7 @@ export default function useAnalogMotion(rootRef, routeKey) {
         .querySelectorAll('.an-reveal')
         .forEach(element => element.classList.remove('an-reveal', 'an-in-view'))
       root.style.removeProperty('--an-progress')
-      root.classList.remove('an-header-scrolled')
+      root.style.removeProperty('--an-masthead-collapse')
     }
   }, [rootRef, routeKey])
 }

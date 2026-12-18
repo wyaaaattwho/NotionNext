@@ -105,6 +105,19 @@ describe('Analog motion', () => {
     ).toBeCloseTo(1 / 3)
     expect(observers[0].observe).toHaveBeenCalledTimes(1)
   })
+  test('retracts the mark on early scroll and restores it at the top', () => {
+    const { getByTestId } = render(<Fixture />)
+    const root = getByTestId('root')
+    const scrollTo = y => {
+      Object.defineProperty(window, 'scrollY', { value: y, configurable: true })
+      act(() => window.dispatchEvent(new Event('scroll')))
+      act(flush)
+      return Number(root.style.getPropertyValue('--an-masthead-collapse'))
+    }
+    expect(scrollTo(16)).toBeCloseTo(0.5)
+    expect(scrollTo(40)).toBe(1)
+    expect(scrollTo(-5)).toBe(0)
+  })
   test('reduced motion skips new reveals while preserving reading progress', () => {
     const { getByTestId } = render(<Fixture />)
     const root = getByTestId('root')
@@ -116,7 +129,7 @@ describe('Analog motion', () => {
     act(() => observers[1].callback())
     act(flush)
     expect(post).not.toHaveClass('an-reveal')
-    expect(root).toHaveClass('an-header-scrolled')
+    expect(root.style.getPropertyValue('--an-masthead-collapse')).toBe('1')
     expect(
       Number(root.style.getPropertyValue('--an-progress'))
     ).toBeGreaterThan(0)
